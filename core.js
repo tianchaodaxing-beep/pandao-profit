@@ -381,7 +381,29 @@
       .sort((a, b) => b.score - a.score || a.name.localeCompare(b.name))
       .slice(0, limit);
   }
+  const plans=[
+    ["跨境电商","旅行收纳包",120,100,30,1,8,0,10,500,500],
+    ["国内网店","陶瓷马克杯",59,200,21,1,5,1.5,5,1200,400],
+    ["服务外包","设计服务",3200,5,1400,1,0,150,3,0,1600]
+  ];
+  function scenario(i) {
+    const [,name,price,quantity,purchase,exchange,shipping,other,feeRate,ads,fixed]=plans[i];
+    return {name,currency:"人民币",price,quantity,purchase,exchange,shipping,other,feeRate,ads,fixed};
+  }
+  function analysis(row) {
+    const v=profit(row);
+    const [q,cost,rate,shipping,other,ads,fixed,fee,price]=["quantity","purchase","exchange","shipping","other","ads","fixed","feeRate","price"].map(k=>num(row[k],k));
+    const base=cost*rate+shipping+other+(ads+fixed)/q;
+    const raw=fee===100?null:base*100/(100-fee);
+    if(raw!==null) round(raw);
+    const minimum=base===0?0:raw===null?null:Math.ceil(raw*100-Number.EPSILON*raw*200)/100;
+    const margin=price?(price*(1-fee/100)-base)/price*100:null;
+    const loss=price*(1-fee/100)+Number.EPSILON*price*4<base;
+    return {...v,minimum,tone:loss?"loss":margin===null||margin<10?"thin":"healthy",
+      costs:[cost*rate*q,shipping*q,v.fees+ads,other*q+fixed,Math.max(0,v.profit)]};
+  }
   return {
+    plans,scenario,analysis,
     num,
     round,
     profit,
@@ -398,3 +420,4 @@
     search,
   };
 });
+

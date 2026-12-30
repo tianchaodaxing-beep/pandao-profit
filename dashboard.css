@@ -1,0 +1,114 @@
+﻿@media screen {
+:root{--bg:#f4f7fc;--edge:#dfe7f2;--shade:0 3px 10px #23497e06,0 10px 28px -18px #20487c21;--blue:#3277f4;--green:#08ab80}
+body .workspace:has(#inputs.card){height:auto;min-height:0;grid-template-columns:minmax(0,1fr) clamp(330px,26vw,415px);grid-template-rows:auto minmax(356px,calc(100svh - 486px)) auto;gap:18px;padding-block:20px}
+#hud{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:inherit;background:none;border:none;padding:0;box-shadow:none}
+#hud article{position:relative;overflow:hidden;padding:18px 21px;color:var(--muted);font-weight:500;transition:transform .2s,box-shadow .2s}
+#hud article:hover{transform:translateY(-2px);box-shadow:0 10px 24px #305f9c16}
+#hud article:first-child{background:linear-gradient(115deg,#fff 35%,#e3f0ff)}
+#hud article>span:before{content:'';display:inline-block;height:13px;width:4px;border-radius:6px;background:var(--blue);margin-right:8px;vertical-align:-1px}
+#hud article:nth-child(-n+2)>span:before{background:var(--tone)}
+#hud strong{display:block;color:#102542;font:650 clamp(27px,2.42vw,40px)/1.22 "Segoe UI",sans-serif;letter-spacing:-1px;margin:6px 0 8px;overflow-wrap:anywhere}
+#hud small{display:inline-block;font-size:13px;line-height:21px;white-space:normal}
+#hud #badge,#health{border-radius:6px;color:var(--tone);background:var(--tint);padding:1px 7px}
+#hud #panda{width:45%;max-width:45%;height:95%;right:-1%;bottom:0;transition:transform .35s;transform-origin:bottom center}
+#hud article:hover #panda{transform:rotate(4deg) scale(1.04)}
+#hud.wideUnit #panda,#limits,#probe .pin{display:none}
+#inputs{grid-column:2;grid-row:2/4;gap:15px;padding:21px}
+#inputs .field{min-height:68px;padding:9px 13px}
+#inputs .price{padding:12px 14px 9px;background:linear-gradient(120deg,#f5faff,#ecf4ff);border-color:#d8e7fc}
+#inputs .fields{gap:11px}
+#inputs .reset{padding-top:0}
+#trend,#costs{padding:21px 24px}
+#trend{grid-row:2;grid-column:1}
+#costs{grid-row:3;grid-column:1;gap:13px}
+#costs .bar{height:10px}
+#costs :is(i,.legend span):nth-child(3){--part:#a293ee}
+#costs :is(i,.legend span):nth-child(5){--part:#47c5d1}
+#costs .legend{font-size:14px;justify-content:space-between;flex-wrap:wrap}
+.trendHead,.views,#keys{display:flex;align-items:center}
+.trendHead{justify-content:space-between}
+.views{background:#f0f4fa;padding:4px;border-radius:10px}
+.views button{font-size:14px;color:#536983;padding:7px 15px;border-radius:7px}
+.views [aria-pressed=true]{background:white;color:#2066eb;box-shadow:0 2px 6px #24519318;font-weight:600}
+#keys{font-size:13px;color:#607089;gap:7px;margin:5px 0}
+#keys i{height:3px;width:18px;background:var(--blue);border-radius:4px}
+#keys i+i{background:#ef6372;margin-left:10px}
+#trend:has([data-ads=true]) #keys i+i{background:repeating-linear-gradient(90deg,#8264ed 0 5px,transparent 5px 8px)}
+#plot{margin:18px 8px 0 60px}
+#plot[data-ads=true]{margin-right:64px}
+#yAxis span{position:absolute;white-space:nowrap;right:calc(100% + 10px);transform:translateY(-50%);color:#72839b;font-size:12px}
+#yAxis .right{left:calc(100% + 10px);right:auto;color:#7966cf}
+#curve .gridLine{stroke:#ebf0f8}
+#curve #lossArea{fill:#ffe5e9}
+#curve #lossLine{stroke:#f06474}
+#curve #zero{stroke:#a4b6ce;stroke-width:1.4}
+#curve #linePath{stroke-width:3.4}
+#now{box-shadow:0 0 0 6px #3277f41f,0 2px 8px #2368ed66}
+#plot .pin{font-size:12px;padding:6px 10px}
+#plot .pin b{font-size:14px}
+#cross{position:absolute;inset:0;pointer-events:none}
+#cross:before,#cross i{position:absolute;content:''}
+#cross:before{left:var(--x);height:100%;border-left:1px dashed #6384ae}
+#cross i{top:var(--y);width:100%;border-top:1px dashed #6384ae}
+#cross b{position:absolute;left:var(--x);transform:translate(-50%,-50%);background:#8264ed;border:2px solid white;border-radius:50%;width:13px;height:13px}
+#floatCard{position:absolute;z-index:5;width:196px;padding:10px 14px;border-radius:13px;background:#fffffffa;border:1px solid #dce6f6;box-shadow:0 8px 30px #193b7524;pointer-events:none;font-size:13px;color:#667893}
+#floatCard div{display:flex;justify-content:space-between;gap:8px;padding:4px 0}
+#floatCard div:first-child{border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:4px;color:var(--blue)}
+#floatCard b{color:var(--ink);overflow-wrap:anywhere}
+body[data-tone=invalid] :is(#plot,#costs .legend,#costs .bar){visibility:hidden}
+}
+@media(min-width:861px) and (max-width:1260px){
+#hud article{padding:15px 13px}
+#hud small{font-size:12px}
+#trend,#costs{padding:17px}
+#costs .legend{font-size:12px}
+}
+@media(max-width:860px){
+body .workspace:has(#inputs.card){grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto auto;gap:11px;padding-block:12px}
+#hud{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#hud article{padding:11px 12px;font-size:13px}
+#hud strong{font-size:24px;margin:3px 0}
+#hud small{font-size:11px;line-height:17px}
+#hud #panda{width:40%;right:0;bottom:0}
+#trend,#inputs,#costs{grid-column:1;padding:15px}
+#trend{grid-row:2;height:299px}
+#inputs{grid-row:3}
+#costs{grid-row:4}
+.views button{padding:6px 9px;font-size:12px}
+#keys{font-size:11px}
+#plot{margin:13px 3px 0 40px}
+#plot[data-ads=true]{margin-right:44px}
+#yAxis span{font-size:10px;right:calc(100% + 5px)}
+#yAxis .right{left:calc(100% + 5px)}
+#plot .pin{font-size:10px;padding:4px 6px}
+#plot .pin b{font-size:11px}
+#floatCard{width:139px;font-size:11px;padding:6px 9px}
+#ticks span{font-size:10px}
+}
+
+@media(max-width:580px){
+#tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+#tabs .files{grid-column:1/-1}
+#tabs [data-tab]{padding:8px 0;font-size:clamp(10px,3vw,13px);white-space:nowrap}
+}
+@media screen {
+#plot .gridLine{display:none}
+#yAxis span:not(.right):after{content:'';position:absolute;top:50%;left:calc(100% + var(--axisGap,10px));width:var(--gridWidth);border-top:1px solid #b7cbe03d}
+#yAxis{pointer-events:none}
+#plot .pin{z-index:1}
+#costs .legend span:before,#costs .legend span+span:before{content:'';display:inline-block;width:8px;height:8px;border-radius:3px;background:var(--part);margin-right:6px;vertical-align:1px}
+#inputs:has(#extras[open]){max-height:560px}
+}
+@media(max-width:860px){
+#plot{--axisGap:5px}
+#inputs:has(#extras[open]){max-height:none}
+}
+
+@media screen{
+#keys:after{content:attr(data-currency);color:#76869d;margin-left:auto;font-size:12px}
+#plot[data-ads=true] #linePath{stroke:var(--blue)}
+#plot[data-ads=true] #areaPath{opacity:.5}
+#plot .pin em{color:var(--tone)}
+#plot #cross:before{height:88%}
+#hud article:last-child:has(#room[data-negative=true])>span:before{background:var(--red)}
+}

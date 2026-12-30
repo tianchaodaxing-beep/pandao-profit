@@ -1,0 +1,102 @@
+﻿#tabs,.tools,.files,.planTitle{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#tabs{max-width:1640px;margin:auto;padding:16px var(--pad) 0}
+#tabs button,#panel button,.tools select,#panel input,.deepFields :is(input,select),#panel select{border:1px solid var(--edge);border-radius:10px;background:white;color:var(--ink);padding:9px 14px;font-size:14px;justify-content:center}
+#panel #choose{background:var(--blue);color:white;border-color:var(--blue)}
+footer a+a::before{content:" · ";color:#647286}
+#tabs button[aria-pressed=true],#panel .chosen,#panel button:hover,#tabs button:hover{background:var(--blue);color:white;border-color:var(--blue)}
+.files{margin-left:auto}
+#tabs .files button{border:0;color:var(--blue);background:none;padding:6px}
+#panel{margin:var(--pad);max-width:1550px}
+#panel p,#extras p,#adInfo,#limits{font-size:14px;color:var(--muted);line-height:1.7;margin:12px 0}
+#limits{margin:6px 0 0;max-width:66%;font-size:13px}
+#hud .metrics{gap:14px;width:66%}
+#hud .metrics>div+div{padding-left:14px}
+#hud .metrics b{font-size:clamp(15px,2.8cqw,22px)}
+#hud .buddy{bottom:auto;top:10%;right:32%}
+#room,#adEdit{color:var(--blue)}
+#inputs .reset{justify-content:space-between;gap:8px}
+#inputs #adEdit{color:var(--blue)}
+#panel p{overflow-wrap:anywhere}
+#plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+#plans article,#paper{border:1px solid var(--line);border-radius:18px;padding:22px;min-width:0}
+.planTitle{justify-content:space-between;margin-bottom:15px}
+.deepFields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:14px 0}
+.deepFields label,.tools label{font-size:13px;color:var(--muted);min-width:0}
+.deepFields :is(input,select),#panel .deepFields input{width:100%;display:block;margin-top:5px;color:var(--ink);font-weight:600;padding:9px}
+.deepFields input:focus,#panel input:focus{box-shadow:0 0 0 2px #93b8ff}
+.tools{margin:18px 0}
+.tools input{width:110px}
+#grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;text-align:center;align-items:center}
+#grid b{padding:8px 0;overflow-wrap:anywhere}
+#grid button{height:64px;border:none;font-weight:600;font-size:17px;overflow-wrap:anywhere;display:block}
+#grid .pos{background:#e2f7ee;color:#047358}
+#grid .neg,.bad{background:#fff0ee;color:#b62432}
+#grid .worst{box-shadow:inset 0 0 0 2px currentColor}
+#grid button:hover{background:#225ad6;color:white}
+#panel table{width:100%;border-collapse:collapse}
+#panel :is(td,th){padding:12px 8px;border-bottom:1px solid var(--line);text-align:right}
+#panel :is(td,th):first-child{text-align:left}
+#panel .res th:last-child{font-size:20px;color:var(--blue)}
+#paper{max-width:900px;margin:auto;background:white}
+#paper table,.res table{table-layout:fixed}
+#paper :is(td,th),.res :is(td,th){white-space:normal;overflow-wrap:anywhere}
+#paper h2{font-size:25px;margin-bottom:12px}
+#batchTable{overflow:auto;max-height:480px}
+#batch .batchBtns{flex-wrap:wrap}
+#batch{padding:0;box-shadow:none;border:none}
+@media(min-width:861px){
+.workspace:not(:has(#extras[open])){min-height:710px;height:clamp(710px,100svh - var(--header) - 54px,948px);grid-template-rows:minmax(232px,1.8fr) minmax(235px,2fr) minmax(125px,1fr)}
+}
+@media(max-width:1050px){#plans article{padding:12px}#plans{gap:8px}}
+@media(max-width:860px){
+#plans{grid-template-columns:1fr}
+#tabs{max-width:680px;gap:5px}
+#tabs button{font-size:13px;padding:8px}
+.files{margin:0}
+#grid{gap:3px}
+#grid button,#grid b{font-size:11px;padding:2px;height:auto;min-height:40px}
+#panel .tools{gap:7px}
+#panel :is(td,th){font-size:12px;padding:8px 4px}
+#paper{padding:9px}
+}
+@media(max-width:580px){
+#tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding-top:9px}
+#tabs button{flex:1 1 auto}
+#tabs .files{width:100%;justify-content:center;gap:12px}
+#tabs .files button{flex:0 0 auto;font-size:12px;padding:3px}
+#hud .metrics{gap:6px;width:100%;max-width:none}
+#hud .metrics>div+div{padding-left:6px}
+#hud .metrics span,#limits{font-size:11px}
+#hud .metrics b{font-size:14px}
+#hud .buddy{right:10px;top:8px}
+#hud #panda{width:32%;bottom:15px}
+#limits{max-width:72%}
+#panel{padding:12px}
+#panel .batchBtns button{padding:8px}
+}
+@media print{
+body:has(#paper) :is(header,footer,#tabs,.tools,aside,.workspace,.extensions){display:none!important}
+body:has(#paper) :is(main,#panel,#paper){margin:0;padding:0;border:none;box-shadow:none;max-width:none}
+#panel #paper :is(th,td){padding:7px;font-size:11px}
+#paper p{font-size:12px}
+#tabs,#adEdit{display:none!important}
+}
+#reset{margin-left:0}
+@media(min-width:861px){
+.workspace:has(#extras[open]){grid-template-rows:255px 290px 155px;align-content:start}
+.workspace:has(#extras[open]) #inputs{overflow:auto;scrollbar-width:thin}
+.workspace:has(#extras[open]) #inputs>*{flex-shrink:0}
+}
+@media(max-width:580px){
+#inputs .product{padding-right:145px}
+#inputs .product #currency{max-width:58%}
+#inputs .product #name{max-width:42%}
+#inputs .product{gap:3px}
+}
+@media(max-width:375px){#inputs .reset{position:static}#inputs .product{padding-right:0}}
+#panel #batchTable td{white-space:nowrap}
+#panel #batchTable{max-width:100%}
+#panel #batchTable .bad td:last-child{font-weight:600}
+#panel #batchTable tr.bad:has(td:nth-child(5):empty){color:var(--amber)}
+#extras .fields label:last-child{grid-column:1/-1}
+#panel .tools button:disabled{pointer-events:none}
